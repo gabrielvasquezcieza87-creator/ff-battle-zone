@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="FF BATTLE ZONE: torneos de Free Fire SOLO y DÚO. Inscríbete y compite por diamantes.">
+  <title>FF BATTLE ZONE | Torneos Free Fire</title>
+  <style>
+    :root {
+      --bg:#0b0b0e; --panel:#15151b; --panel2:#1d1d25;
+      --red:#ed2635; --red2:#ff4b36; --white:#f7f7f8;
+      --muted:#a5a5ad; --line:#303039; --gold:#ffc857;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1120px,92%);margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(12,12,16,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.7px}
+    .brand-mark{display:grid;place-items:center;width:42px;height:42px;background:linear-gradient(145deg,var(--red2),#9e101e);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%);font-size:20px}
+    .brand span:last-child{font-size:18px}
+    .brand b{color:var(--red2)}
+    .navlinks{display:flex;gap:24px;color:#d4d4d9;font-size:14px}
+    .navlinks a:hover{color:var(--red2)}
+    .menu-btn{display:none;background:none;border:1px solid var(--line);color:white;border-radius:8px;padding:8px 11px;font-size:19px}
+    .hero{position:relative;overflow:hidden;min-height:570px;display:flex;align-items:center;background:
+      radial-gradient(ellipse at 78% 48%,rgba(237,38,53,.27),transparent 38%),
+      linear-gradient(110deg,#100d12 0%,#171016 53%,#270d13 100%)}
+    .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 45px,rgba(255,255,255,.025) 46px 47px);pointer-events:none}
+    .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:30px;padding:76px 0}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ffaaa5;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+    .dot{width:8px;height:8px;background:var(--red2);border-radius:50%;box-shadow:0 0 14px var(--red2)}
+    h1{font-size:clamp(42px,6vw,76px);line-height:.98;margin:18px 0 20px;font-weight:1000;letter-spacing:-2px}
+    h1 span{color:var(--red2);display:block;text-shadow:0 8px 35px rgba(237,38,53,.25)}
+    .hero p{max-width:540px;color:#c5c1c7;font-size:17px;margin:0 0 28px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;border:0;border-radius:8px;padding:14px 20px;font-weight:900;letter-spacing:.4px;cursor:pointer;transition:.2s}
+    .btn-primary{background:linear-gradient(135deg,var(--red2),#c9142a);color:white;box-shadow:0 10px 25px rgba(237,38,53,.2)}
+    .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+    .btn-outline{border:1px solid #55515a;color:white;background:rgba(255,255,255,.03)}
+    .hero-art{min-height:330px;display:grid;place-items:center;position:relative}
+    .hero-emblem{width:min(340px,80vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,88,78,.55);background:radial-gradient(circle,rgba(255,65,53,.23),rgba(12,12,16,.1) 62%);box-shadow:0 0 90px rgba(237,38,53,.16),inset 0 0 55px rgba(237,38,53,.12);position:relative}
+    .hero-emblem:before,.hero-emblem:after{content:"";position:absolute;inset:18px;border:1px dashed rgba(255,255,255,.22);border-radius:50%}
+    .hero-emblem:after{inset:38px;border-style:solid;border-color:rgba(255,65,53,.28)}
+    .emblem-text{text-align:center;z-index:1;font-weight:1000;text-shadow:0 5px 25px #000}
+    .emblem-text .flame{font-size:74px;display:block;line-height:1}
+    .emblem-text strong{font-size:34px;letter-spacing:2px}
+    .emblem-text small{display:block;color:#ffaaa5;letter-spacing:4px;font-weight:800}
+    .stats{background:#121217;border-top:1px solid #2c2025;border-bottom:1px solid var(--line)}
+    .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);padding:20px 0}
+    .stat{text-align:center;border-right:1px solid var(--line)}
+    .stat:last-child{border:0}
+    .stat strong{display:block;color:var(--red2);font-size:23px}
+    .stat span{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+    section{padding:76px 0}
+    .section-head{text-align:center;margin-bottom:35px}
+    .kicker{color:var(--red2);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    h2{font-size:clamp(29px,4vw,42px);margin:8px 0;color:white}
+    .section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+    .card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:26px;position:relative;overflow:hidden}
+    .card:before{content:"";position:absolute;right:-45px;top:-65px;width:170px;height:170px;border-radius:50%;background:rgba(237,38,53,.1)}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
+    .mode-icon{width:54px;height:54px;border-radius:12px;background:rgba(237,38,53,.14);display:grid;place-items:center;font-size:26px}
+    .tag{font-size:11px;color:#ffaaa5;background:rgba(237,38,53,.14);border:1px solid rgba(237,38,53,.3);padding:6px 10px;border-radius:30px;font-weight:800}
+    .card h3{font-size:25px;margin:18px 0 5px}
+    .card p{color:var(--muted);margin:0 0 18px}
+    .prize{border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .prize span{color:var(--muted);font-size:13px}
+    .prize strong{color:var(--gold);font-size:18px}
+    .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+    .rule b{color:var(--red2);font-size:23px}
+    .rule h3{margin:9px 0 5px}
+    .rule p{color:var(--muted);font-size:14px;margin:0}
+    .register-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:start}
+    .register-info{background:linear-gradient(145deg,#281016,#15151b);border:1px solid #55232c;border-radius:15px;padding:28px}
+    .register-info h3{font-size:25px;margin:0 0 12px}
+    .register-info p{color:#c7bbc0}
+    .contact{display:inline-block;margin-top:12px;color:#ffaaa5;font-weight:800}
+    form{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:26px;display:grid;gap:14px}
+    label{font-size:13px;color:#d9d9df;font-weight:700;display:grid;gap:7px}
+    input,select{width:100%;padding:13px 14px;border:1px solid #3b3b46;background:#101015;color:white;border-radius:8px;font:inherit;outline:none}
+    input:focus,select:focus{border-color:var(--red2)}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .hint{font-size:12px;color:var(--muted);margin:0}
+    .table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+    table{width:100%;border-collapse:collapse;min-width:460px}
+    th,td{padding:15px 18px;text-align:left;border-bottom:1px solid var(--line)}
+    th{color:#ffaaa5;text-transform:uppercase;font-size:11px;letter-spacing:1px;background:#1b151b}
+    td{color:#d7d7dc;font-size:14px}
+    .empty{text-align:center;color:var(--muted);padding:25px}
+    .cta{background:linear-gradient(110deg,#781421,#d51d31);border-radius:16px;padding:34px;text-align:center}
+    .cta h2{margin-top:0}
+    .cta p{color:#ffe0e1;margin-bottom:22px}
+    .cta .btn{background:white;color:#a81122}
+    footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .notice{font-size:11px;color:#85858e;margin-top:12px}
+
+    .admin-link{display:inline-block;margin-top:8px;color:#777780;font-size:11px;text-decoration:underline}
+    .admin-panel{display:none;background:#111116;border:1px solid #4a242b;border-radius:15px;padding:24px;margin-top:25px}
+    .admin-panel.open{display:block}
+    .admin-panel h3{margin:0 0 8px;color:#ffaaa5}
+    .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .admin-list{margin-top:18px;overflow-x:auto}
+    .admin-list table{min-width:500px}
+    .btn-small{padding:9px 12px;font-size:12px}
+
+    @media(max-width:760px){
+      .nav{min-height:65px}.menu-btn{display:block}
+      .navlinks{display:none;position:absolute;top:65px;left:0;right:0;background:#111116;padding:18px 5%;flex-direction:column;gap:16px;border-bottom:1px solid var(--line)}
+      .navlinks.open{display:flex}
+      .hero-grid{grid-template-columns:1fr;text-align:center;padding:65px 0 45px}
+      .hero p{margin-left:auto;margin-right:auto}
+      .actions{justify-content:center}.hero-art{min-height:250px}
+      .hero-emblem{width:245px}.emblem-text .flame{font-size:54px}.emblem-text strong{font-size:27px}
+      .cards,.register-wrap{grid-template-columns:1fr}
+      .rules{grid-template-columns:1fr}
+      section{padding:58px 0}
+    }
+    @media(max-width:480px){.stats-grid{grid-template-columns:1fr;gap:14px}.stat{border:0;border-bottom:1px solid var(--line);padding-bottom:12px}.stat:last-child{border:0;padding:0}.form-row{grid-template-columns:1fr}h1{letter-spacing:-1px}}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#inicio"><span class="brand-mark">🔥</span><span>FF <b>BATTLE ZONE</b></span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <nav class="navlinks" id="navlinks">
+      <a href="#inicio">Inicio</a><a href="#torneos">Torneos</a><a href="#reglas">Reglas</a><a href="#inscripcion">Inscripción</a><a href="#posiciones">Posiciones</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Comunidad competitiva Free Fire</div>
+        <h1>ENTRA A LA <span>ZONA DE BATALLA</span></h1>
+        <p>Demuestra tu talento en los torneos SOLO de FF BATTLE ZONE. Compite por uno de los tres premios en diamantes.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#inscripcion">⚡ INSCRIBIRME</a>
+          <a class="btn btn-outline" href="#torneos">VER TORNEOS</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Emblema de FF Battle Zone">
+        <div class="hero-emblem"><div class="emblem-text"><span class="flame">🔥</span><strong>FF BZ</strong><small>BATTLE ZONE</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="container stats-grid">
+      <div class="stat"><strong>SOLO</strong><span>Competencia individual</span></div>
+      <div class="stat"><strong>TOP 3</strong><span>Premios para los tres primeros</span></div>
+      <div class="stat"><strong>S/ 5</strong><span>Inscripción por participante</span></div>
+    </div>
+  </div>
+
+  <section id="torneos">
+    <div class="container">
+      <div class="section-head"><div class="kicker">Elige tu desafío</div><h2>PRÓXIMOS TORNEOS</h2><p>Participa en modalidad individual y lucha por uno de los tres puestos premiados.</p></div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-top"><div class="mode-icon">🎯</div><span class="tag">MODALIDAD INDIVIDUAL</span></div>
+          <h3>TORNEO SOLO</h3><p>Compite individualmente y demuestra que tienes lo necesario para llegar al podio.</p>
+          <div class="prize"><span>🥇 Primer lugar</span><strong>💎 500 diamantes</strong></div>
+          <div class="prize"><span>🥈 Segundo lugar</span><strong>💎 300 diamantes</strong></div>
+          <div class="prize"><span>🥉 Tercer lugar</span><strong>💎 100 diamantes</strong></div>
+          <p class="notice">Inscripción: S/ 5 por participante · Cupos limitados: 50 jugadores.</p>
+          <p class="notice">Fecha del torneo: por anunciar.</p>
+          <a class="btn btn-primary" href="#inscripcion">PARTICIPAR</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="reglas" style="background:#101015">
+    <div class="container">
+      <div class="section-head"><div class="kicker">Antes de competir</div><h2>¿CÓMO PARTICIPAR?</h2><p>Completa estos pasos para solicitar tu inscripción.</p></div>
+      <div class="rules">
+        <div class="rule"><b>01</b><h3>Registra tus datos</h3><p>Escribe tu nombre, nick e ID de jugador correctamente.</p></div>
+        <div class="rule"><b>02</b><h3>Elige modalidad</h3><p>Selecciona la modalidad SOLO y registra tus datos de jugador.</p></div>
+        <div class="rule"><b>03</b><h3>Confirma por WhatsApp</h3><p>Envía tu solicitud y espera la confirmación de la organización.</p></div>
+      </div>
+      <p class="notice" style="text-align:center">La inscripción queda pendiente hasta que la organización confirme los datos y publique los detalles del torneo.</p>
+    </div>
+  </section>
+
+  <section id="inscripcion">
+    <div class="container">
+      <div class="section-head"><div class="kicker">Tu partida comienza aquí</div><h2>INSCRIPCIONES</h2><p>Completa el formulario para preparar tu mensaje de inscripción por WhatsApp.</p></div>
+      <div class="register-wrap">
+        <aside class="register-info">
+          <h3>🔥 ÚNETE A LA BATALLA</h3>
+          <p>¿Tienes lo necesario para ganar? Registra tu participación en FF BATTLE ZONE.</p>
+          <p><b>Modalidad:</b> SOLO<br><b>Inscripción:</b> S/ 5 por participante<br><b>Cupos:</b> 50 jugadores<br><b>Premios:</b> Diamantes para el 1.º, 2.º y 3.º lugar</p>
+          <a class="contact" href="https://wa.me/51927581880" target="_blank" rel="noopener">WhatsApp: +51 927 581 880 ↗</a>
+          <p class="notice">No compartas contraseñas ni códigos de acceso. Solo se solicitan datos de jugador para organizar el torneo.</p>
+        </aside>
+        <form id="registrationForm">
+          <div class="form-row">
+            <label>Nombre del participante
+              <input id="playerName" required maxlength="60" placeholder="Tu nombre">
+            </label>
+            <label>Nick de Free Fire
+              <input id="playerNick" required maxlength="40" placeholder="Tu nick">
+            </label>
+          </div>
+          <div class="form-row">
+            <label>ID de jugador
+              <input id="playerId" required inputmode="numeric" maxlength="25" placeholder="Tu ID de Free Fire">
+            </label>
+            <label>Modalidad
+              <input id="mode" value="SOLO" readonly>
+            </label>
+          </div>
+          <button class="btn btn-primary" type="submit">📲 ENVIAR POR WHATSAPP</button>
+          <p class="hint">Inscripción: S/ 5 por participante. Hay 50 cupos en total. Al enviar, WhatsApp abrirá tu solicitud; espera la confirmación de la organización para asegurar tu cupo.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="posiciones" style="background:#101015">
+    <div class="container">
+      <div class="section-head"><div class="kicker">Los mejores de la zona</div><h2>TABLA DE POSICIONES</h2><p>Los resultados se publicarán aquí después de cada torneo.</p></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Posición</th><th>Jugador / Equipo</th><th>Modalidad</th><th>Puntos</th></tr></thead>
+        <tbody id="leaderboardBody"><tr><td colspan="4" class="empty">🏆 Aún no hay resultados publicados. ¡Sé el primero en competir!</td></tr></tbody></table>
+      </div>
+
+      <div class="admin-panel" id="adminPanel">
+        <h3>🔐 PANEL DEL ORGANIZADOR</h3>
+        <p class="notice">Administra los participantes confirmados. Inscripción: S/ 5 por jugador. Límite: 50 participantes. Los cambios se guardan en este navegador.</p>
+        <p id="slotCounter" class="tag" style="display:inline-block;margin:8px 0 14px">Participantes registrados: 0 / 50</p>
+        <form id="adminForm">
+          <div class="admin-grid">
+            <label>Nombre del jugador
+              <input id="adminName" maxlength="60" required placeholder="Nombre">
+            </label>
+            <label>Nick de Free Fire
+              <input id="adminNick" maxlength="40" required placeholder="Nick del jugador">
+            </label>
+            <label>ID de jugador
+              <input id="adminId" maxlength="25" required placeholder="ID de Free Fire">
+            </label>
+            <label>Puntos
+              <input id="adminPoints" type="number" min="0" max="9999" value="0" required>
+            </label>
+            <label>Estado del pago
+              <select id="adminPayment"><option value="Pendiente">Pendiente</option><option value="Confirmado">Pago confirmado</option></select>
+            </label>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" type="submit">➕ AGREGAR JUGADOR</button>
+            <button class="btn btn-outline btn-small" type="button" id="changePinBtn">CAMBIAR PIN</button>
+          </div>
+        </form>
+        <div class="admin-list">
+          <h3>Jugadores registrados</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nombre</th><th>Nick</th><th>ID</th><th>Puntos</th><th>Pago</th><th>Acción</th></tr></thead>
+              <tbody id="adminPlayersBody"><tr><td colspan="6" class="empty">Todavía no agregas jugadores.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="notice">Aviso: este PIN solo oculta el panel; no es una protección segura. Los datos se guardan únicamente en este navegador y no se sincronizan con otros dispositivos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta"><h2>¿LISTO PARA LA VICTORIA?</h2><p>Inscríbete y demuestra tu nivel en FF BATTLE ZONE.</p><a class="btn" href="#inscripcion">QUIERO PARTICIPAR</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner"><div><b>🔥 FF BATTLE ZONE</b><br>Comunidad de torneos Free Fire.</div><div>Contacto: +51 927 581 880<br><span class="notice">Sitio comunitario independiente; no oficial de Garena.</span></div><div>© <span id="year"></span> FF BATTLE ZONE<br><a class="admin-link" href="#posiciones" id="adminAccess">Área del organizador</a></div></div>
+</footer>
+
+<script>
+  const phone = "51927581880";
+  const menuBtn = document.getElementById("menuBtn");
+  const navlinks = document.getElementById("navlinks");
+  menuBtn.addEventListener("click", () => navlinks.classList.toggle("open"));
+  navlinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navlinks.classList.remove("open")));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Panel de administración local. PIN inicial: 1234 (cámbialo desde el panel).
+  const defaultPin = "1234";
+  const panel = document.getElementById("adminPanel");
+  const adminAccess = document.getElementById("adminAccess");
+  const leaderboardBody = document.getElementById("leaderboardBody");
+  const adminPlayersBody = document.getElementById("adminPlayersBody");
+  let players = [];
+  try { players = JSON.parse(localStorage.getItem("ffbz_players") || "[]"); } catch (_) { players = []; }
+  const getPin = () => localStorage.getItem("ffbz_admin_pin") || defaultPin;
+  const savePlayers = () => localStorage.setItem("ffbz_players", JSON.stringify(players));
+
+  function renderPlayers() {
+    const counter = document.getElementById("slotCounter");
+    if (counter) counter.textContent = `Participantes registrados: ${players.length} / 50`;
+    const sorted = [...players].sort((a,b) => b.points - a.points);
+    leaderboardBody.innerHTML = sorted.length
+      ? sorted.map((player,index) => `<tr><td>${index+1}</td><td>${escapeHtml(player.nick)}</td><td>SOLO</td><td>${player.points}</td></tr>`).join("")
+      : '<tr><td colspan="4" class="empty">🏆 Aún no hay resultados publicados. ¡Sé el primero en competir!</td></tr>';
+    adminPlayersBody.innerHTML = players.length
+      ? players.map((player,index) => `<tr><td>${escapeHtml(player.name)}</td><td>${escapeHtml(player.nick)}</td><td>${escapeHtml(player.id)}</td><td>${player.points}</td><td><select data-payment="${index}" aria-label="Estado del pago de ${escapeHtml(player.nick)}"><option value="Pendiente" ${(player.payment || "Pendiente") === "Pendiente" ? "selected" : ""}>Pendiente</option><option value="Confirmado" ${player.payment === "Confirmado" ? "selected" : ""}>Confirmado</option></select></td><td><button class="btn btn-outline btn-small" type="button" data-remove="${index}">Eliminar</button></td></tr>`).join("")
+      : '<tr><td colspan="6" class="empty">Todavía no agregas jugadores.</td></tr>';
+  }
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  }
+  renderPlayers();
+
+  adminAccess.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (!panel.classList.contains("open")) {
+      const entered = prompt("Ingresa el PIN del organizador:");
+      if (entered !== getPin()) { if (entered !== null) alert("PIN incorrecto."); return; }
+      panel.classList.add("open");
+      panel.scrollIntoView({behavior:"smooth", block:"start"});
+    } else {
+      panel.classList.remove("open");
+    }
+  });
+
+  document.getElementById("adminForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (players.length >= 50) {
+      alert("El torneo ya alcanzó el límite de 50 participantes.");
+      return;
+    }
+    players.push({
+      name: document.getElementById("adminName").value.trim(),
+      nick: document.getElementById("adminNick").value.trim(),
+      id: document.getElementById("adminId").value.trim(),
+      points: Number(document.getElementById("adminPoints").value),
+      payment: document.getElementById("adminPayment").value
+    });
+    savePlayers();
+    renderPlayers();
+    event.target.reset();
+    document.getElementById("adminPoints").value = "0";
+    alert("Jugador agregado a la lista.");
+  });
+
+  adminPlayersBody.addEventListener("change", (event) => {
+    const select = event.target.closest("[data-payment]");
+    if (!select) return;
+    const index = Number(select.dataset.payment);
+    if (players[index]) {
+      players[index].payment = select.value;
+      savePlayers();
+      renderPlayers();
+    }
+  });
+
+  adminPlayersBody.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-remove]");
+    if (!button) return;
+    const index = Number(button.dataset.remove);
+    if (confirm("¿Quieres eliminar este jugador?")) {
+      players.splice(index, 1);
+      savePlayers();
+      renderPlayers();
+    }
+  });
+
+  document.getElementById("changePinBtn").addEventListener("click", () => {
+    const current = prompt("Confirma el PIN actual:");
+    if (current !== getPin()) { alert("PIN actual incorrecto."); return; }
+    const next = prompt("Escribe un nuevo PIN (mínimo 4 caracteres):");
+    if (!next || next.length < 4) { alert("El PIN debe tener al menos 4 caracteres."); return; }
+    localStorage.setItem("ffbz_admin_pin", next);
+    alert("PIN actualizado en este navegador.");
+  });
+
+
+  document.getElementById("registrationForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("playerName").value.trim();
+    const nick = document.getElementById("playerNick").value.trim();
+    const id = document.getElementById("playerId").value.trim();
+    const message = [
+      "🔥 *INSCRIPCIÓN - FF BATTLE ZONE*",
+      "",
+      "*Nombre:* " + name,
+      "*Nick Free Fire:* " + nick,
+      "*ID de jugador:* " + id,
+      "*Modalidad:* SOLO",
+      "*Inscripción:* S/ 5",
+      "",
+      "Solicito información para realizar el pago de inscripción de S/ 5 y confirmar si aún hay cupos. ¡Gracias!"
+    ].join("\n");
+
+    window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+  });
+</script>
+</body>
+</html>
